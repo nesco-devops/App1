@@ -1,4 +1,4 @@
-FROM node:22-alpine AS build
+FROM node:22-alpine3.24 AS build
 
 WORKDIR /app
 
@@ -14,7 +14,7 @@ COPY . .
 RUN npm run build
 
 
-FROM node:22-alpine AS runtime
+FROM node:22-alpine3.24 AS runtime
 
 RUN apk upgrade --no-cache
 
